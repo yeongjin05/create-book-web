@@ -148,7 +148,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .paper-sheet {
   width: min(100%, 570px);
   aspect-ratio: var(--paper-ratio, 152 / 225);
-  padding: clamp(29px, 7.8%, 62px);
+  padding: var(--page-padding-top, clamp(29px, 7.8%, 62px)) var(--page-padding-right, clamp(29px, 7.8%, 62px)) var(--page-padding-bottom, clamp(29px, 7.8%, 62px)) var(--page-padding-left, clamp(29px, 7.8%, 62px));
   display: flex;
   flex-direction: column;
   background: var(--paper);
@@ -174,7 +174,8 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
   flex: 1;
   min-height: 330px;
   color: #383a34;
-  font-size: 14px;
+  font-family: var(--layout-body-font, inherit);
+  font-size: var(--layout-body-size, 14px);
   line-height: 2;
   letter-spacing: -.025em;
   white-space: pre-wrap;

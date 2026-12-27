@@ -6,6 +6,15 @@ const formats = [
   { name: '국배판 (A4)', width: 210, height: 297, category: 'A4 FORMAT', uses: '잡지 · 화보집 · 학습교재' },
 ];
 
+// Measured from five public Word templates. Their internal page geometry is
+// consistently 128 × 188 mm with these margins; this is a provisional shared
+// baseline, not a verified per-format average.
+const observedLayout = {
+  marginsMm: { top: 20, right: 25, bottom: 20, left: 25 },
+  bodyFontPt: 11,
+  source: '북퍼브 공개 Word 템플릿 5개 내부 설정',
+};
+
 const draftKey = 'book-format-editor-draft-v1';
 const grid = document.querySelector('#format-grid');
 const paper = document.querySelector('#paper-sheet');
@@ -13,6 +22,7 @@ const titleInput = document.querySelector('#manuscript-title');
 const bodyInput = document.querySelector('#manuscript-body');
 const charCount = document.querySelector('#character-count');
 const saveState = document.querySelector('#save-state');
+const layoutHint = document.querySelector('#layout-hint');
 let saveTimer;
 let selected = 0;
 
@@ -50,7 +60,22 @@ function selectFormat(index) {
   document.querySelector('#selected-size').textContent = `${format.width} × ${format.height} mm`;
   document.querySelector('#paper-name').textContent = format.name;
   paper.style.setProperty('--paper-ratio', `${format.width} / ${format.height}`);
+  applyObservedLayout(format);
   saveDraft();
+}
+
+function applyObservedLayout(format = formats[selected]) {
+  const scale = paper.clientWidth / format.width;
+  if (!Number.isFinite(scale) || scale <= 0) return;
+  const contentWidthMm = format.width - observedLayout.marginsMm.left - observedLayout.marginsMm.right;
+  const contentHeightMm = format.height - observedLayout.marginsMm.top - observedLayout.marginsMm.bottom;
+
+  Object.entries(observedLayout.marginsMm).forEach(([side, millimeters]) => {
+    paper.style.setProperty(`--page-padding-${side}`, `${millimeters * scale}px`);
+  });
+  bodyInput.style.setProperty('--layout-body-size', `${observedLayout.bodyFontPt}pt`);
+  bodyInput.style.setProperty('--layout-body-font', '"한컴바탕", "바탕", serif');
+  layoutHint.textContent = `${format.name} · 본문 영역 ${contentWidthMm} × ${contentHeightMm} mm · 위·아래 20 mm / 좌우 25 mm · 본문 11 pt. ${observedLayout.source}의 공통 임시값이며, 판형별 평균과 쪽번호 위치는 미확정입니다.`;
 }
 
 function focusAtEnd(element) {
@@ -91,5 +116,6 @@ function handleWriting() {
 
 titleInput.addEventListener('input', handleWriting);
 bodyInput.addEventListener('input', handleWriting);
+window.addEventListener('resize', () => applyObservedLayout(), { passive: true });
 selectFormat(selected);
 updateCharacterCount();
