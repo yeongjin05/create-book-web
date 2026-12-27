@@ -6,13 +6,19 @@ const formats = [
   { name: '국배판 (A4)', width: 210, height: 297, category: 'A4 FORMAT', uses: '잡지 · 화보집 · 학습교재' },
 ];
 
-// Measured from five public Word templates. Their internal page geometry is
-// consistently 128 × 188 mm with these margins; this is a provisional shared
-// baseline, not a verified per-format average.
+// Provisional layout combines the publisher-template side margins with one
+// graduate-thesis guide's title, body, and folio settings. That guide's
+// 182 × 257 mm page differs from this editor's 188 × 257 mm 4·6-bae format.
+// These are sample values, not per-format statistical averages.
 const observedLayout = {
-  marginsMm: { top: 20, right: 25, bottom: 20, left: 25 },
+  titleTopMm: 35,
+  horizontalMarginMm: 25,
+  bodyBottomMm: 20,
+  folioBottomMm: 25,
   bodyFontPt: 11,
-  source: '북퍼브 공개 Word 템플릿 5개 내부 설정',
+  titleFontPt: 16,
+  lineHeight: 2,
+  source: '북퍼브 Word 템플릿과 숭실대 학위논문 서식 표본',
 };
 
 const draftKey = 'book-format-editor-draft-v1';
@@ -58,24 +64,31 @@ function selectFormat(index) {
   });
   document.querySelector('#selected-name').textContent = format.name;
   document.querySelector('#selected-size').textContent = `${format.width} × ${format.height} mm`;
-  document.querySelector('#paper-name').textContent = format.name;
   paper.style.setProperty('--paper-ratio', `${format.width} / ${format.height}`);
   applyObservedLayout(format);
   saveDraft();
 }
 
 function applyObservedLayout(format = formats[selected]) {
-  const scale = paper.clientWidth / format.width;
+  const scale = paper.getBoundingClientRect().width / format.width;
   if (!Number.isFinite(scale) || scale <= 0) return;
-  const contentWidthMm = format.width - observedLayout.marginsMm.left - observedLayout.marginsMm.right;
-  const contentHeightMm = format.height - observedLayout.marginsMm.top - observedLayout.marginsMm.bottom;
+  const contentWidthMm = format.width - observedLayout.horizontalMarginMm * 2;
+  const contentHeightMm = format.height - observedLayout.titleTopMm - observedLayout.folioBottomMm;
 
-  Object.entries(observedLayout.marginsMm).forEach(([side, millimeters]) => {
-    paper.style.setProperty(`--page-padding-${side}`, `${millimeters * scale}px`);
-  });
-  bodyInput.style.setProperty('--layout-body-size', `${observedLayout.bodyFontPt}pt`);
+  paper.style.setProperty('--page-padding-top', `${observedLayout.titleTopMm * scale}px`);
+  paper.style.setProperty('--page-padding-right', `${observedLayout.horizontalMarginMm * scale}px`);
+  paper.style.setProperty('--page-padding-bottom', `${observedLayout.bodyBottomMm * scale}px`);
+  paper.style.setProperty('--page-padding-left', `${observedLayout.horizontalMarginMm * scale}px`);
+  paper.style.setProperty('--page-folio-extra-bottom', `${(observedLayout.folioBottomMm - observedLayout.bodyBottomMm) * scale}px`);
+  paper.style.setProperty('--layout-rule-top-space', `${20 * scale}px`);
+  paper.style.setProperty('--layout-rule-bottom-space', `${23 * scale}px`);
+  paper.style.setProperty('--layout-footer-top-space', `${20 * scale}px`);
+  const pointToPagePixel = (points) => `${points * 25.4 / 72 * scale}px`;
+  bodyInput.style.setProperty('--layout-body-size', pointToPagePixel(observedLayout.bodyFontPt));
   bodyInput.style.setProperty('--layout-body-font', '"한컴바탕", "바탕", serif');
-  layoutHint.textContent = `${format.name} · 본문 영역 ${contentWidthMm} × ${contentHeightMm} mm · 위·아래 20 mm / 좌우 25 mm · 본문 11 pt. ${observedLayout.source}의 공통 임시값이며, 판형별 평균과 쪽번호 위치는 미확정입니다.`;
+  bodyInput.style.setProperty('--layout-line-height', String(observedLayout.lineHeight));
+  titleInput.style.setProperty('--layout-title-size', pointToPagePixel(observedLayout.titleFontPt));
+  layoutHint.textContent = `${format.name} · 판면 기준 영역 ${contentWidthMm} × ${contentHeightMm} mm · 제목 시작 상단 35 mm · 좌우 여백 25 mm · 본문 11 pt / 행간 200% · 쪽번호 하단 중앙 25 mm. ${observedLayout.source}의 표본값이며 판형별 평균은 아닙니다.`;
 }
 
 function focusAtEnd(element) {

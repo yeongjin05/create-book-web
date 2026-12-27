@@ -164,27 +164,27 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
   background: transparent;
   border: 0;
   outline: 0;
-  font-size: clamp(19px, 2.3vw, 25px);
+  font-size: var(--layout-title-size, clamp(19px, 2.3vw, 25px));
   font-weight: 600;
-  letter-spacing: -.055em;
+  letter-spacing: normal;
 }
 .manuscript-title::placeholder { color: #c5c5bb; }
-.paper-rule { height: 1px; margin: 20px 0 23px; background: #e5e3da; }
+.paper-rule { height: 1px; margin: var(--layout-rule-top-space, 20px) 0 var(--layout-rule-bottom-space, 23px); background: #e5e3da; }
 .manuscript-body {
   flex: 1;
   min-height: 330px;
   color: #383a34;
   font-family: var(--layout-body-font, inherit);
   font-size: var(--layout-body-size, 14px);
-  line-height: 2;
-  letter-spacing: -.025em;
+  line-height: var(--layout-line-height, 2);
+  letter-spacing: normal;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   outline: none;
   caret-color: var(--green);
 }
 .manuscript-body:empty::before { content: attr(data-placeholder); color: #b4b5ab; pointer-events: none; }
-.paper-footer { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 10px; color: #aaa99f; border-top: 1px solid #efeee8; font: 8px 'DM Mono', monospace; letter-spacing: .06em; }
+.paper-footer { display: flex; justify-content: center; margin-top: var(--layout-footer-top-space, 20px); margin-bottom: var(--page-folio-extra-bottom, 0px); padding: 0; color: #777a71; font: 8px 'DM Mono', monospace; letter-spacing: .06em; }
 .editor-hint { margin: 12px 0 0; color: #96978f; font-size: 10px; text-align: right; }
 
 .project-note { padding: 31px 0 35px; border-top: 1px solid var(--line); }
@@ -238,10 +238,8 @@ footer .mark { width: 20px; height: 20px; font-size: 11px; }
   .paper-meta { gap: 7px; }
   .paper-meta strong { font-size: 10px; }
   .paper-stage { min-height: 0; padding: 18px 9px 24px; }
-  .paper-sheet { width: 100%; min-height: 500px; padding: 28px 23px; }
-  .manuscript-title { font-size: 19px; }
-  .paper-rule { margin: 16px 0 18px; }
-  .manuscript-body { min-height: 360px; font-size: 13px; }
+  .paper-sheet { width: 100%; min-height: 0; }
+  .manuscript-body { min-height: 0; }
   .editor-hint { font-size: 9px; text-align: left; line-height: 1.7; }
   .project-note { padding: 27px 0 30px; }
   .project-note h2 { font-size: 17px; }
