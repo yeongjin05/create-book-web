@@ -32,7 +32,7 @@ formats.forEach((format, index) => {
   button.type = 'button';
   button.setAttribute('aria-pressed', String(index === selected));
   button.setAttribute('aria-label', `${format.name}, ${format.width} 곱하기 ${format.height} 밀리미터 선택`);
-  button.innerHTML = `<span class="card-top"><span class="card-index">0${index + 1}</span><span class="card-category">${format.category}</span></span><span class="mini-stage"><span class="mini-page" style="--ratio:${format.width}/${format.height}"><span>${format.name}</span></span></span><span class="card-bottom"><strong>${format.name}</strong><small>${format.width} × ${format.height} mm</small><span class="card-arrow" aria-hidden="true">↗</span></span><span class="card-uses">${format.uses}</span>`;
+  button.innerHTML = `<span class="card-top"><span class="card-index">0${index + 1}</span><span class="card-category">${format.category}</span></span><span class="mini-stage"><span class="mini-page" style="--ratio:${format.width}/${format.height}"><span>${format.name}</span></span></span><span class="card-bottom"><strong>${format.name}</strong><small>판형 ${format.width} × ${format.height} mm</small><span class="card-arrow" aria-hidden="true">↗</span></span><span class="card-uses">${format.uses}</span>`;
   button.addEventListener('click', () => {
     selectFormat(index);
     focusAtEnd(bodyInput);

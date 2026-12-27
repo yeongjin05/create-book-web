@@ -71,7 +71,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .format-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; margin-top: 21px; }
 .format-card {
   min-width: 0;
-  height: 205px;
+  height: 228px;
   padding: 13px 13px 11px;
   display: flex;
   flex-direction: column;
@@ -108,7 +108,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .card-bottom small { display: block; margin-top: 4px; color: #92938b; font: 8px 'DM Mono', monospace; }
 .card-arrow { grid-column: 2; grid-row: 1 / span 2; color: #a3a59b; font-size: 14px; }
 .format-card[aria-pressed='true'] .card-arrow { color: var(--green); }
-.card-uses { display: none; }
+.card-uses { display: block; margin-top: 7px; color: #777a71; font-size: 9px; line-height: 1.4; }
+.format-note { margin: 12px 0 0; color: #85877e; font-size: 10px; line-height: 1.6; }
+.format-note a { color: #5d705a; text-underline-offset: 2px; }
 
 .editor { padding: 36px 0 57px; border-top: 1px solid var(--line); }
 .save-state { margin: 0 0 3px; color: #85877e; font-size: 10px; }
@@ -208,8 +210,7 @@ footer .mark { width: 20px; height: 20px; font-size: 11px; }
 @media (max-width: 850px) {
   main { padding: 0 6%; }
   .format-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .format-card { height: 193px; }
-  .format-card:nth-child(4), .format-card:nth-child(5) { min-height: 188px; }
+  .format-card { height: 224px; }
   .paper-stage { min-height: 570px; padding: 25px 14px 34px; }
 }
 @media (max-width: 560px) {
@@ -223,11 +224,13 @@ footer .mark { width: 20px; height: 20px; font-size: 11px; }
   .section-head h2, .editor-heading h2 { font-size: 20px; }
   .instruction { font-size: 10px; }
   .format-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-  .format-card { height: 181px; padding: 10px; }
-  .format-card:last-child { grid-column: 1 / -1; height: 165px; }
+  .format-card { height: 218px; padding: 10px; }
+  .format-card:last-child { grid-column: 1 / -1; height: 194px; }
   .card-category { font-size: 7px; }
   .card-bottom strong { font-size: 11px; }
   .card-bottom small { font-size: 7px; }
+  .card-uses { font-size: 8px; }
+  .format-note { font-size: 9px; }
   .editor { padding: 28px 0 42px; }
   .save-state { font-size: 9px; }
   .editor-toolbar { margin-top: 15px; min-height: 43px; padding: 0 10px; font-size: 9px; }
