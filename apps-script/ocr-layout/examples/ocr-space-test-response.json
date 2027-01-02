@@ -1,0 +1,2617 @@
+{
+  "ParsedResults": [
+    {
+      "TextOverlay": {
+        "Lines": [
+          {
+            "LineText": "실력 완성",
+            "Words": [
+              {
+                "WordText": "실",
+                "Left": 170,
+                "Top": 91,
+                "Height": 30,
+                "Width": 26
+              },
+              {
+                "WordText": "력",
+                "Left": 198,
+                "Top": 91,
+                "Height": 30,
+                "Width": 24
+              },
+              {
+                "WordText": "완",
+                "Left": 232,
+                "Top": 95,
+                "Height": 23,
+                "Width": 20
+              },
+              {
+                "WordText": "성",
+                "Left": 253,
+                "Top": 95,
+                "Height": 23,
+                "Width": 19
+              }
+            ],
+            "MaxHeight": 30,
+            "MinTop": 91
+          },
+          {
+            "LineText": "O7",
+            "Words": [
+              {
+                "WordText": "O7",
+                "Left": 918,
+                "Top": 99,
+                "Height": 13,
+                "Width": 50
+              }
+            ],
+            "MaxHeight": 13,
+            "MinTop": 99
+          },
+          {
+            "LineText": "1",
+            "Words": [
+              {
+                "WordText": "1",
+                "Left": 100,
+                "Top": 194,
+                "Height": 28,
+                "Width": 10
+              }
+            ],
+            "MaxHeight": 28,
+            "MinTop": 194
+          },
+          {
+            "LineText": "[23011-0014]",
+            "Words": [
+              {
+                "WordText": "[23011-0014]",
+                "Left": 158,
+                "Top": 173,
+                "Height": 14,
+                "Width": 79
+              }
+            ],
+            "MaxHeight": 14,
+            "MinTop": 173
+          },
+          {
+            "LineText": "다항함수 f(x)와 최고차항의 계수가 1인 이차함수 g(xc)가",
+            "Words": [
+              {
+                "WordText": "다",
+                "Left": 157,
+                "Top": 199,
+                "Height": 17,
+                "Width": 34
+              },
+              {
+                "WordText": "항",
+                "Left": 186,
+                "Top": 199,
+                "Height": 17,
+                "Width": 22
+              },
+              {
+                "WordText": "함",
+                "Left": 203,
+                "Top": 199,
+                "Height": 17,
+                "Width": 19
+              },
+              {
+                "WordText": "수",
+                "Left": 229,
+                "Top": 201,
+                "Height": 17,
+                "Width": 9
+              },
+              {
+                "WordText": "f",
+                "Left": 237,
+                "Top": 199,
+                "Height": 17,
+                "Width": 18
+              },
+              {
+                "WordText": "(",
+                "Left": 251,
+                "Top": 199,
+                "Height": 17,
+                "Width": 8
+              },
+              {
+                "WordText": "x",
+                "Left": 263,
+                "Top": 199,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": ")",
+                "Left": 274,
+                "Top": 199,
+                "Height": 17,
+                "Width": 12
+              },
+              {
+                "WordText": "와",
+                "Left": 293,
+                "Top": 199,
+                "Height": 13,
+                "Width": 9
+              },
+              {
+                "WordText": "최",
+                "Left": 301,
+                "Top": 199,
+                "Height": 17,
+                "Width": 23
+              },
+              {
+                "WordText": "고",
+                "Left": 326,
+                "Top": 199,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "차",
+                "Left": 338,
+                "Top": 199,
+                "Height": 17,
+                "Width": 20
+              },
+              {
+                "WordText": "항",
+                "Left": 359,
+                "Top": 199,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "의",
+                "Left": 381,
+                "Top": 199,
+                "Height": 13,
+                "Width": 9
+              },
+              {
+                "WordText": "계",
+                "Left": 392,
+                "Top": 199,
+                "Height": 17,
+                "Width": 20
+              },
+              {
+                "WordText": "수",
+                "Left": 413,
+                "Top": 199,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "가",
+                "Left": 435,
+                "Top": 201,
+                "Height": 13,
+                "Width": 7
+              },
+              {
+                "WordText": "1",
+                "Left": 445,
+                "Top": 199,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": "인",
+                "Left": 467,
+                "Top": 201,
+                "Height": 9,
+                "Width": 9
+              },
+              {
+                "WordText": "이",
+                "Left": 483,
+                "Top": 199,
+                "Height": 17,
+                "Width": 18
+              },
+              {
+                "WordText": "차",
+                "Left": 497,
+                "Top": 199,
+                "Height": 17,
+                "Width": 21
+              },
+              {
+                "WordText": "함",
+                "Left": 514,
+                "Top": 199,
+                "Height": 17,
+                "Width": 18
+              },
+              {
+                "WordText": "수",
+                "Left": 537,
+                "Top": 204,
+                "Height": 13,
+                "Width": 9
+              },
+              {
+                "WordText": "g",
+                "Left": 549,
+                "Top": 199,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": "(",
+                "Left": 561,
+                "Top": 199,
+                "Height": 17,
+                "Width": 6
+              },
+              {
+                "WordText": "xc",
+                "Left": 571,
+                "Top": 199,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": ")",
+                "Left": 581,
+                "Top": 199,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "가",
+                "Left": 593,
+                "Top": 195,
+                "Height": 27,
+                "Width": 6
+              }
+            ],
+            "MaxHeight": 27,
+            "MinTop": 195
+          },
+          {
+            "LineText": "9(n) ×9 (п",
+            "Words": [
+              {
+                "WordText": "9(n)",
+                "Left": 223,
+                "Top": 243,
+                "Height": 18,
+                "Width": 47
+              },
+              {
+                "WordText": "×9",
+                "Left": 269,
+                "Top": 246,
+                "Height": 15,
+                "Width": 24
+              },
+              {
+                "WordText": "(п",
+                "Left": 292,
+                "Top": 234,
+                "Height": 36,
+                "Width": 40
+              }
+            ],
+            "MaxHeight": 36,
+            "MinTop": 234
+          },
+          {
+            "LineText": "f(n)",
+            "Words": [
+              {
+                "WordText": "f(n)",
+                "Left": 254,
+                "Top": 278,
+                "Height": 19,
+                "Width": 50
+              }
+            ],
+            "MaxHeight": 19,
+            "MinTop": 278
+          },
+          {
+            "LineText": "을 만족시킨다. 상수 D에 대하여",
+            "Words": [
+              {
+                "WordText": "을",
+                "Left": 156,
+                "Top": 311,
+                "Height": 17,
+                "Width": 17
+              },
+              {
+                "WordText": "만",
+                "Left": 180,
+                "Top": 311,
+                "Height": 17,
+                "Width": 17
+              },
+              {
+                "WordText": "족",
+                "Left": 193,
+                "Top": 312,
+                "Height": 16,
+                "Width": 19
+              },
+              {
+                "WordText": "시",
+                "Left": 213,
+                "Top": 311,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "킨",
+                "Left": 230,
+                "Top": 311,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "다",
+                "Left": 246,
+                "Top": 311,
+                "Height": 17,
+                "Width": 12
+              },
+              {
+                "WordText": ".",
+                "Left": 254,
+                "Top": 311,
+                "Height": 17,
+                "Width": 10
+              },
+              {
+                "WordText": "상",
+                "Left": 273,
+                "Top": 311,
+                "Height": 17,
+                "Width": 19
+              },
+              {
+                "WordText": "수",
+                "Left": 288,
+                "Top": 311,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "D",
+                "Left": 301,
+                "Top": 313,
+                "Height": 17,
+                "Width": 20
+              },
+              {
+                "WordText": "에",
+                "Left": 323,
+                "Top": 311,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "대",
+                "Left": 345,
+                "Top": 311,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "하",
+                "Left": 361,
+                "Top": 311,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "여",
+                "Left": 378,
+                "Top": 311,
+                "Height": 17,
+                "Width": 13
+              }
+            ],
+            "MaxHeight": 19,
+            "MinTop": 311
+          },
+          {
+            "LineText": "An)xP(카)",
+            "Words": [
+              {
+                "WordText": "An",
+                "Left": 223,
+                "Top": 355,
+                "Height": 20,
+                "Width": 38
+              },
+              {
+                "WordText": ")",
+                "Left": 255,
+                "Top": 354,
+                "Height": 20,
+                "Width": 21
+              },
+              {
+                "WordText": "xP",
+                "Left": 270,
+                "Top": 357,
+                "Height": 18,
+                "Width": 32
+              },
+              {
+                "WordText": "(",
+                "Left": 296,
+                "Top": 347,
+                "Height": 37,
+                "Width": 16
+              },
+              {
+                "WordText": "카",
+                "Left": 306,
+                "Top": 347,
+                "Height": 38,
+                "Width": 26
+              },
+              {
+                "WordText": ")",
+                "Left": 326,
+                "Top": 348,
+                "Height": 35,
+                "Width": 23
+              }
+            ],
+            "MaxHeight": 38,
+            "MinTop": 347
+          },
+          {
+            "LineText": "-=8",
+            "Words": [
+              {
+                "WordText": "-=",
+                "Left": 337,
+                "Top": 385,
+                "Height": 10,
+                "Width": 29
+              },
+              {
+                "WordText": "8",
+                "Left": 369,
+                "Top": 383,
+                "Height": 14,
+                "Width": 8
+              }
+            ],
+            "MaxHeight": 14,
+            "MinTop": 383
+          },
+          {
+            "LineText": "{g(n)}°",
+            "Words": [
+              {
+                "WordText": "{g(n)}°",
+                "Left": 257,
+                "Top": 394,
+                "Height": 19,
+                "Width": 61
+              }
+            ],
+            "MaxHeight": 19,
+            "MinTop": 394
+          },
+          {
+            "LineText": "일 때, D+/(0)×g(0)의 값은? (단, J(0)×g(0)*0)",
+            "Words": [
+              {
+                "WordText": "일",
+                "Left": 158,
+                "Top": 426,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "때",
+                "Left": 180,
+                "Top": 426,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": ",",
+                "Left": 191,
+                "Top": 427,
+                "Height": 25,
+                "Width": 6
+              },
+              {
+                "WordText": "D",
+                "Left": 206,
+                "Top": 429,
+                "Height": 17,
+                "Width": 11
+              },
+              {
+                "WordText": "+/(",
+                "Left": 220,
+                "Top": 427,
+                "Height": 18,
+                "Width": 29
+              },
+              {
+                "WordText": "0",
+                "Left": 254,
+                "Top": 428,
+                "Height": 14,
+                "Width": 8
+              },
+              {
+                "WordText": ")×",
+                "Left": 265,
+                "Top": 426,
+                "Height": 19,
+                "Width": 21
+              },
+              {
+                "WordText": "g",
+                "Left": 291,
+                "Top": 432,
+                "Height": 13,
+                "Width": 8
+              },
+              {
+                "WordText": "(",
+                "Left": 303,
+                "Top": 427,
+                "Height": 17,
+                "Width": 4
+              },
+              {
+                "WordText": "0",
+                "Left": 311,
+                "Top": 428,
+                "Height": 14,
+                "Width": 8
+              },
+              {
+                "WordText": ")",
+                "Left": 323,
+                "Top": 427,
+                "Height": 17,
+                "Width": 4
+              },
+              {
+                "WordText": "의",
+                "Left": 330,
+                "Top": 426,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "값",
+                "Left": 353,
+                "Top": 426,
+                "Height": 18,
+                "Width": 18
+              },
+              {
+                "WordText": "은",
+                "Left": 367,
+                "Top": 427,
+                "Height": 17,
+                "Width": 17
+              },
+              {
+                "WordText": "?",
+                "Left": 380,
+                "Top": 427,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "(",
+                "Left": 401,
+                "Top": 427,
+                "Height": 17,
+                "Width": 4
+              },
+              {
+                "WordText": "단",
+                "Left": 410,
+                "Top": 426,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": ",",
+                "Left": 420,
+                "Top": 426,
+                "Height": 18,
+                "Width": 10
+              },
+              {
+                "WordText": "J",
+                "Left": 438,
+                "Top": 427,
+                "Height": 19,
+                "Width": 11
+              },
+              {
+                "WordText": "(",
+                "Left": 445,
+                "Top": 427,
+                "Height": 17,
+                "Width": 10
+              },
+              {
+                "WordText": "0",
+                "Left": 459,
+                "Top": 428,
+                "Height": 14,
+                "Width": 8
+              },
+              {
+                "WordText": ")×",
+                "Left": 470,
+                "Top": 427,
+                "Height": 18,
+                "Width": 21
+              },
+              {
+                "WordText": "g",
+                "Left": 496,
+                "Top": 431,
+                "Height": 14,
+                "Width": 8
+              },
+              {
+                "WordText": "(",
+                "Left": 508,
+                "Top": 426,
+                "Height": 18,
+                "Width": 4
+              },
+              {
+                "WordText": "0",
+                "Left": 516,
+                "Top": 427,
+                "Height": 17,
+                "Width": 8
+              },
+              {
+                "WordText": ")*",
+                "Left": 528,
+                "Top": 427,
+                "Height": 17,
+                "Width": 23
+              },
+              {
+                "WordText": "0",
+                "Left": 554,
+                "Top": 428,
+                "Height": 14,
+                "Width": 8
+              },
+              {
+                "WordText": ")",
+                "Left": 565,
+                "Top": 426,
+                "Height": 19,
+                "Width": 5
+              }
+            ],
+            "MaxHeight": 26,
+            "MinTop": 426
+          },
+          {
+            "LineText": "• 6",
+            "Words": [
+              {
+                "WordText": "•",
+                "Left": 157,
+                "Top": 467,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": "6",
+                "Left": 179,
+                "Top": 468,
+                "Height": 14,
+                "Width": 9
+              }
+            ],
+            "MaxHeight": 17,
+            "MinTop": 467
+          },
+          {
+            "LineText": "② 7",
+            "Words": [
+              {
+                "WordText": "②",
+                "Left": 320,
+                "Top": 467,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "7",
+                "Left": 342,
+                "Top": 469,
+                "Height": 13,
+                "Width": 7
+              }
+            ],
+            "MaxHeight": 17,
+            "MinTop": 467
+          },
+          {
+            "LineText": "③8",
+            "Words": [
+              {
+                "WordText": "③",
+                "Left": 482,
+                "Top": 467,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "8",
+                "Left": 505,
+                "Top": 468,
+                "Height": 14,
+                "Width": 8
+              }
+            ],
+            "MaxHeight": 17,
+            "MinTop": 467
+          },
+          {
+            "LineText": "⑤ 10",
+            "Words": [
+              {
+                "WordText": "⑤",
+                "Left": 807,
+                "Top": 467,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "10",
+                "Left": 830,
+                "Top": 468,
+                "Height": 14,
+                "Width": 17
+              }
+            ],
+            "MaxHeight": 17,
+            "MinTop": 467
+          },
+          {
+            "LineText": "2",
+            "Words": [
+              {
+                "WordText": "2",
+                "Left": 98,
+                "Top": 614,
+                "Height": 28,
+                "Width": 16
+              }
+            ],
+            "MaxHeight": 28,
+            "MinTop": 614
+          },
+          {
+            "LineText": "[23011-0015]",
+            "Words": [
+              {
+                "WordText": "[23011-0015]",
+                "Left": 158,
+                "Top": 593,
+                "Height": 14,
+                "Width": 79
+              }
+            ],
+            "MaxHeight": 14,
+            "MinTop": 593
+          },
+          {
+            "LineText": "자연수 n에 대하여 그림과 같이 중심이 O이고 반지름의 길이가",
+            "Words": [
+              {
+                "WordText": "자",
+                "Left": 157,
+                "Top": 619,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "연",
+                "Left": 174,
+                "Top": 619,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "수",
+                "Left": 189,
+                "Top": 619,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "n",
+                "Left": 213,
+                "Top": 624,
+                "Height": 11,
+                "Width": 10
+              },
+              {
+                "WordText": "에",
+                "Left": 226,
+                "Top": 619,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "대",
+                "Left": 250,
+                "Top": 619,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "하",
+                "Left": 265,
+                "Top": 619,
+                "Height": 17,
+                "Width": 19
+              },
+              {
+                "WordText": "여",
+                "Left": 281,
+                "Top": 619,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "그",
+                "Left": 305,
+                "Top": 621,
+                "Height": 13,
+                "Width": 16
+              },
+              {
+                "WordText": "림",
+                "Left": 323,
+                "Top": 619,
+                "Height": 17,
+                "Width": 12
+              },
+              {
+                "WordText": "과",
+                "Left": 338,
+                "Top": 619,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "같",
+                "Left": 362,
+                "Top": 619,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "이",
+                "Left": 379,
+                "Top": 619,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "중",
+                "Left": 401,
+                "Top": 620,
+                "Height": 17,
+                "Width": 17
+              },
+              {
+                "WordText": "심",
+                "Left": 418,
+                "Top": 619,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "이",
+                "Left": 435,
+                "Top": 619,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "O",
+                "Left": 458,
+                "Top": 620,
+                "Height": 15,
+                "Width": 13
+              },
+              {
+                "WordText": "이",
+                "Left": 474,
+                "Top": 619,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "고",
+                "Left": 489,
+                "Top": 621,
+                "Height": 13,
+                "Width": 16
+              },
+              {
+                "WordText": "반",
+                "Left": 513,
+                "Top": 619,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "지",
+                "Left": 531,
+                "Top": 619,
+                "Height": 17,
+                "Width": 12
+              },
+              {
+                "WordText": "름",
+                "Left": 545,
+                "Top": 620,
+                "Height": 16,
+                "Width": 17
+              },
+              {
+                "WordText": "의",
+                "Left": 563,
+                "Top": 619,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "길",
+                "Left": 587,
+                "Top": 619,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "이",
+                "Left": 603,
+                "Top": 619,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "가",
+                "Left": 620,
+                "Top": 619,
+                "Height": 17,
+                "Width": 15
+              }
+            ],
+            "MaxHeight": 18,
+            "MinTop": 619
+          },
+          {
+            "LineText": "2인 원을 C1, 점 O를 지나고 반지름의 길이가 3n-1인 원을 C3",
+            "Words": [
+              {
+                "WordText": "2",
+                "Left": 157,
+                "Top": 657,
+                "Height": 10,
+                "Width": 10
+              },
+              {
+                "WordText": "인",
+                "Left": 169,
+                "Top": 652,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "원",
+                "Left": 192,
+                "Top": 652,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "을",
+                "Left": 206,
+                "Top": 652,
+                "Height": 17,
+                "Width": 18
+              },
+              {
+                "WordText": "C1",
+                "Left": 230,
+                "Top": 652,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": ",",
+                "Left": 244,
+                "Top": 662,
+                "Height": 8,
+                "Width": 9
+              },
+              {
+                "WordText": "점",
+                "Left": 264,
+                "Top": 652,
+                "Height": 17,
+                "Width": 12
+              },
+              {
+                "WordText": "O",
+                "Left": 284,
+                "Top": 653,
+                "Height": 14,
+                "Width": 13
+              },
+              {
+                "WordText": "를",
+                "Left": 298,
+                "Top": 652,
+                "Height": 17,
+                "Width": 17
+              },
+              {
+                "WordText": "지",
+                "Left": 322,
+                "Top": 651,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "나",
+                "Left": 339,
+                "Top": 652,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": "고",
+                "Left": 355,
+                "Top": 654,
+                "Height": 12,
+                "Width": 14
+              },
+              {
+                "WordText": "반",
+                "Left": 378,
+                "Top": 652,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "지",
+                "Left": 393,
+                "Top": 651,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "름",
+                "Left": 410,
+                "Top": 652,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "의",
+                "Left": 427,
+                "Top": 652,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "길",
+                "Left": 450,
+                "Top": 652,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "이",
+                "Left": 465,
+                "Top": 652,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "가",
+                "Left": 482,
+                "Top": 652,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": "3n",
+                "Left": 504,
+                "Top": 653,
+                "Height": 14,
+                "Width": 20
+              },
+              {
+                "WordText": "-",
+                "Left": 527,
+                "Top": 651,
+                "Height": 25,
+                "Width": 16
+              },
+              {
+                "WordText": "1",
+                "Left": 546,
+                "Top": 654,
+                "Height": 13,
+                "Width": 7
+              },
+              {
+                "WordText": "인",
+                "Left": 555,
+                "Top": 652,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "원",
+                "Left": 577,
+                "Top": 652,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": "을",
+                "Left": 593,
+                "Top": 652,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "C3",
+                "Left": 616,
+                "Top": 652,
+                "Height": 18,
+                "Width": 18
+              }
+            ],
+            "MaxHeight": 25,
+            "MinTop": 651
+          },
+          {
+            "LineText": "라 하고, 두 원 C1, Ca가 만나는 두 점 사이의 거리를 1(7)이라",
+            "Words": [
+              {
+                "WordText": "라",
+                "Left": 157,
+                "Top": 683,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": "하",
+                "Left": 180,
+                "Top": 683,
+                "Height": 18,
+                "Width": 19
+              },
+              {
+                "WordText": "고",
+                "Left": 195,
+                "Top": 686,
+                "Height": 12,
+                "Width": 16
+              },
+              {
+                "WordText": ",",
+                "Left": 207,
+                "Top": 686,
+                "Height": 16,
+                "Width": 9
+              },
+              {
+                "WordText": "두",
+                "Left": 226,
+                "Top": 684,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "원",
+                "Left": 249,
+                "Top": 683,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "C1",
+                "Left": 271,
+                "Top": 684,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": ",",
+                "Left": 285,
+                "Top": 694,
+                "Height": 8,
+                "Width": 9
+              },
+              {
+                "WordText": "Ca",
+                "Left": 303,
+                "Top": 684,
+                "Height": 18,
+                "Width": 19
+              },
+              {
+                "WordText": "가",
+                "Left": 324,
+                "Top": 683,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "만",
+                "Left": 346,
+                "Top": 683,
+                "Height": 18,
+                "Width": 18
+              },
+              {
+                "WordText": "나",
+                "Left": 360,
+                "Top": 683,
+                "Height": 18,
+                "Width": 19
+              },
+              {
+                "WordText": "는",
+                "Left": 375,
+                "Top": 684,
+                "Height": 17,
+                "Width": 20
+              },
+              {
+                "WordText": "두",
+                "Left": 402,
+                "Top": 684,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "점",
+                "Left": 426,
+                "Top": 683,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "사",
+                "Left": 449,
+                "Top": 684,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": "이",
+                "Left": 462,
+                "Top": 683,
+                "Height": 18,
+                "Width": 17
+              },
+              {
+                "WordText": "의",
+                "Left": 482,
+                "Top": 683,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "거",
+                "Left": 505,
+                "Top": 683,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "리",
+                "Left": 522,
+                "Top": 683,
+                "Height": 18,
+                "Width": 12
+              },
+              {
+                "WordText": "를",
+                "Left": 536,
+                "Top": 684,
+                "Height": 17,
+                "Width": 17
+              },
+              {
+                "WordText": "1",
+                "Left": 560,
+                "Top": 686,
+                "Height": 16,
+                "Width": 10
+              },
+              {
+                "WordText": "(",
+                "Left": 567,
+                "Top": 684,
+                "Height": 17,
+                "Width": 10
+              },
+              {
+                "WordText": "7",
+                "Left": 580,
+                "Top": 689,
+                "Height": 12,
+                "Width": 11
+              },
+              {
+                "WordText": ")",
+                "Left": 594,
+                "Top": 684,
+                "Height": 18,
+                "Width": 5
+              },
+              {
+                "WordText": "이",
+                "Left": 603,
+                "Top": 683,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "라",
+                "Left": 619,
+                "Top": 683,
+                "Height": 18,
+                "Width": 16
+              }
+            ],
+            "MaxHeight": 19,
+            "MinTop": 683
+          },
+          {
+            "LineText": "하자. 두 상수 a, b에 대하여",
+            "Words": [
+              {
+                "WordText": "하",
+                "Left": 157,
+                "Top": 716,
+                "Height": 18,
+                "Width": 19
+              },
+              {
+                "WordText": "자",
+                "Left": 172,
+                "Top": 716,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": ".",
+                "Left": 184,
+                "Top": 716,
+                "Height": 18,
+                "Width": 8
+              },
+              {
+                "WordText": "두",
+                "Left": 202,
+                "Top": 717,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "상",
+                "Left": 224,
+                "Top": 716,
+                "Height": 18,
+                "Width": 17
+              },
+              {
+                "WordText": "수",
+                "Left": 237,
+                "Top": 716,
+                "Height": 18,
+                "Width": 17
+              },
+              {
+                "WordText": "a",
+                "Left": 262,
+                "Top": 721,
+                "Height": 11,
+                "Width": 9
+              },
+              {
+                "WordText": ",",
+                "Left": 274,
+                "Top": 722,
+                "Height": 12,
+                "Width": 2
+              },
+              {
+                "WordText": "b",
+                "Left": 285,
+                "Top": 717,
+                "Height": 15,
+                "Width": 9
+              },
+              {
+                "WordText": "에",
+                "Left": 295,
+                "Top": 716,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "대",
+                "Left": 317,
+                "Top": 716,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "하",
+                "Left": 333,
+                "Top": 716,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": "여",
+                "Left": 350,
+                "Top": 716,
+                "Height": 18,
+                "Width": 13
+              }
+            ],
+            "MaxHeight": 18,
+            "MinTop": 716
+          },
+          {
+            "LineText": "3",
+            "Words": [
+              {
+                "WordText": "3",
+                "Left": 319,
+                "Top": 772,
+                "Height": 14,
+                "Width": 28
+              }
+            ],
+            "MaxHeight": 14,
+            "MinTop": 772
+          },
+          {
+            "LineText": "일 때, a+6의 값은?",
+            "Words": [
+              {
+                "WordText": "일",
+                "Left": 158,
+                "Top": 807,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "때",
+                "Left": 180,
+                "Top": 808,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": ",",
+                "Left": 189,
+                "Top": 808,
+                "Height": 17,
+                "Width": 4
+              },
+              {
+                "WordText": "a",
+                "Left": 207,
+                "Top": 813,
+                "Height": 12,
+                "Width": 10
+              },
+              {
+                "WordText": "+",
+                "Left": 220,
+                "Top": 809,
+                "Height": 14,
+                "Width": 13
+              },
+              {
+                "WordText": "6",
+                "Left": 237,
+                "Top": 808,
+                "Height": 15,
+                "Width": 8
+              },
+              {
+                "WordText": "의",
+                "Left": 247,
+                "Top": 807,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "값",
+                "Left": 269,
+                "Top": 807,
+                "Height": 18,
+                "Width": 17
+              },
+              {
+                "WordText": "은",
+                "Left": 282,
+                "Top": 808,
+                "Height": 17,
+                "Width": 20
+              },
+              {
+                "WordText": "?",
+                "Left": 298,
+                "Top": 808,
+                "Height": 17,
+                "Width": 12
+              }
+            ],
+            "MaxHeight": 18,
+            "MinTop": 807
+          },
+          {
+            "LineText": "1 6",
+            "Words": [
+              {
+                "WordText": "1",
+                "Left": 157,
+                "Top": 848,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": "6",
+                "Left": 179,
+                "Top": 849,
+                "Height": 14,
+                "Width": 9
+              }
+            ],
+            "MaxHeight": 17,
+            "MinTop": 848
+          },
+          {
+            "LineText": "④9",
+            "Words": [
+              {
+                "WordText": "④",
+                "Left": 157,
+                "Top": 881,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": "9",
+                "Left": 179,
+                "Top": 882,
+                "Height": 14,
+                "Width": 9
+              }
+            ],
+            "MaxHeight": 17,
+            "MinTop": 881
+          },
+          {
+            "LineText": "@ 7",
+            "Words": [
+              {
+                "WordText": "@",
+                "Left": 317,
+                "Top": 848,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "7",
+                "Left": 339,
+                "Top": 850,
+                "Height": 13,
+                "Width": 8
+              }
+            ],
+            "MaxHeight": 17,
+            "MinTop": 848
+          },
+          {
+            "LineText": "6 10",
+            "Words": [
+              {
+                "WordText": "6",
+                "Left": 317,
+                "Top": 881,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "10",
+                "Left": 340,
+                "Top": 882,
+                "Height": 14,
+                "Width": 16
+              }
+            ],
+            "MaxHeight": 17,
+            "MinTop": 881
+          },
+          {
+            "LineText": "③8",
+            "Words": [
+              {
+                "WordText": "③",
+                "Left": 476,
+                "Top": 848,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "8",
+                "Left": 498,
+                "Top": 849,
+                "Height": 14,
+                "Width": 9
+              }
+            ],
+            "MaxHeight": 17,
+            "MinTop": 848
+          },
+          {
+            "LineText": "[23011-0016]",
+            "Words": [
+              {
+                "WordText": "[23011-0016]",
+                "Left": 158,
+                "Top": 1006,
+                "Height": 14,
+                "Width": 79
+              }
+            ],
+            "MaxHeight": 14,
+            "MinTop": 1006
+          },
+          {
+            "LineText": "2>- 2에서 정의된 함수",
+            "Words": [
+              {
+                "WordText": "2",
+                "Left": 156,
+                "Top": 1035,
+                "Height": 13,
+                "Width": 11
+              },
+              {
+                "WordText": ">-",
+                "Left": 171,
+                "Top": 1035,
+                "Height": 13,
+                "Width": 29
+              },
+              {
+                "WordText": "2",
+                "Left": 207,
+                "Top": 1034,
+                "Height": 14,
+                "Width": 8
+              },
+              {
+                "WordText": "에",
+                "Left": 216,
+                "Top": 1033,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "서",
+                "Left": 233,
+                "Top": 1033,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "정",
+                "Left": 255,
+                "Top": 1033,
+                "Height": 17,
+                "Width": 13
+              },
+              {
+                "WordText": "의",
+                "Left": 271,
+                "Top": 1033,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "된",
+                "Left": 288,
+                "Top": 1033,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "함",
+                "Left": 310,
+                "Top": 1032,
+                "Height": 18,
+                "Width": 20
+              },
+              {
+                "WordText": "수",
+                "Left": 326,
+                "Top": 1033,
+                "Height": 17,
+                "Width": 16
+              }
+            ],
+            "MaxHeight": 18,
+            "MinTop": 1032
+          },
+          {
+            "LineText": "42n-23-",
+            "Words": [
+              {
+                "WordText": "42n",
+                "Left": 286,
+                "Top": 1064,
+                "Height": 21,
+                "Width": 52
+              },
+              {
+                "WordText": "-",
+                "Left": 333,
+                "Top": 1073,
+                "Height": 8,
+                "Width": 21
+              },
+              {
+                "WordText": "23",
+                "Left": 350,
+                "Top": 1064,
+                "Height": 17,
+                "Width": 28
+              },
+              {
+                "WordText": "-",
+                "Left": 378,
+                "Top": 1064,
+                "Height": 8,
+                "Width": 14
+              }
+            ],
+            "MaxHeight": 21,
+            "MinTop": 1064
+          },
+          {
+            "LineText": "8(2)= 202+220-143",
+            "Words": [
+              {
+                "WordText": "8",
+                "Left": 189,
+                "Top": 1076,
+                "Height": 18,
+                "Width": 12
+              },
+              {
+                "WordText": "(",
+                "Left": 195,
+                "Top": 1075,
+                "Height": 18,
+                "Width": 10
+              },
+              {
+                "WordText": "2",
+                "Left": 208,
+                "Top": 1075,
+                "Height": 18,
+                "Width": 11
+              },
+              {
+                "WordText": ")=",
+                "Left": 223,
+                "Top": 1076,
+                "Height": 17,
+                "Width": 20
+              },
+              {
+                "WordText": "202",
+                "Left": 241,
+                "Top": 1074,
+                "Height": 31,
+                "Width": 74
+              },
+              {
+                "WordText": "+",
+                "Left": 309,
+                "Top": 1084,
+                "Height": 21,
+                "Width": 19
+              },
+              {
+                "WordText": "220",
+                "Left": 322,
+                "Top": 1084,
+                "Height": 21,
+                "Width": 41
+              },
+              {
+                "WordText": "-",
+                "Left": 358,
+                "Top": 1089,
+                "Height": 7,
+                "Width": 15
+              },
+              {
+                "WordText": "143",
+                "Left": 367,
+                "Top": 1088,
+                "Height": 17,
+                "Width": 40
+              }
+            ],
+            "MaxHeight": 31,
+            "MinTop": 1074
+          },
+          {
+            "LineText": "에 대하여 직선 y=ta+2t+2가 함수 y=f(2)의 그래프와 오직 한 점에서만 만나도록 하는 모든 양의 실수 t의",
+            "Words": [
+              {
+                "WordText": "에",
+                "Left": 157,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "대",
+                "Left": 179,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "하",
+                "Left": 195,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "여",
+                "Left": 206,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 19
+              },
+              {
+                "WordText": "직",
+                "Left": 234,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "선",
+                "Left": 250,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 11
+              },
+              {
+                "WordText": "y",
+                "Left": 269,
+                "Top": 1118,
+                "Height": 19,
+                "Width": 10
+              },
+              {
+                "WordText": "=",
+                "Left": 282,
+                "Top": 1124,
+                "Height": 6,
+                "Width": 13
+              },
+              {
+                "WordText": "ta",
+                "Left": 298,
+                "Top": 1120,
+                "Height": 14,
+                "Width": 18
+              },
+              {
+                "WordText": "+",
+                "Left": 318,
+                "Top": 1120,
+                "Height": 14,
+                "Width": 14
+              },
+              {
+                "WordText": "2t",
+                "Left": 335,
+                "Top": 1120,
+                "Height": 14,
+                "Width": 15
+              },
+              {
+                "WordText": "+",
+                "Left": 353,
+                "Top": 1120,
+                "Height": 14,
+                "Width": 13
+              },
+              {
+                "WordText": "2",
+                "Left": 370,
+                "Top": 1120,
+                "Height": 13,
+                "Width": 8
+              },
+              {
+                "WordText": "가",
+                "Left": 379,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "함",
+                "Left": 401,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": "수",
+                "Left": 413,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": "y",
+                "Left": 428,
+                "Top": 1123,
+                "Height": 14,
+                "Width": 19
+              },
+              {
+                "WordText": "=",
+                "Left": 449,
+                "Top": 1124,
+                "Height": 13,
+                "Width": 16
+              },
+              {
+                "WordText": "f",
+                "Left": 461,
+                "Top": 1119,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "(",
+                "Left": 470,
+                "Top": 1119,
+                "Height": 17,
+                "Width": 9
+              },
+              {
+                "WordText": "2",
+                "Left": 482,
+                "Top": 1124,
+                "Height": 10,
+                "Width": 11
+              },
+              {
+                "WordText": ")",
+                "Left": 496,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 4
+              },
+              {
+                "WordText": "의",
+                "Left": 503,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "그",
+                "Left": 525,
+                "Top": 1121,
+                "Height": 12,
+                "Width": 15
+              },
+              {
+                "WordText": "래",
+                "Left": 536,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 19
+              },
+              {
+                "WordText": "프",
+                "Left": 557,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "와",
+                "Left": 573,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": "오",
+                "Left": 595,
+                "Top": 1119,
+                "Height": 14,
+                "Width": 16
+              },
+              {
+                "WordText": "직",
+                "Left": 613,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 12
+              },
+              {
+                "WordText": "한",
+                "Left": 633,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "점",
+                "Left": 656,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 12
+              },
+              {
+                "WordText": "에",
+                "Left": 671,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "서",
+                "Left": 687,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "만",
+                "Left": 702,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "만",
+                "Left": 724,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 17
+              },
+              {
+                "WordText": "나",
+                "Left": 737,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 22
+              },
+              {
+                "WordText": "도",
+                "Left": 755,
+                "Top": 1120,
+                "Height": 13,
+                "Width": 19
+              },
+              {
+                "WordText": "록",
+                "Left": 770,
+                "Top": 1119,
+                "Height": 17,
+                "Width": 19
+              },
+              {
+                "WordText": "하",
+                "Left": 795,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 18
+              },
+              {
+                "WordText": "는",
+                "Left": 809,
+                "Top": 1119,
+                "Height": 17,
+                "Width": 18
+              },
+              {
+                "WordText": "모",
+                "Left": 833,
+                "Top": 1120,
+                "Height": 13,
+                "Width": 15
+              },
+              {
+                "WordText": "든",
+                "Left": 849,
+                "Top": 1119,
+                "Height": 17,
+                "Width": 15
+              },
+              {
+                "WordText": "양",
+                "Left": 870,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": "의",
+                "Left": 887,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "실",
+                "Left": 909,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": "수",
+                "Left": 925,
+                "Top": 1119,
+                "Height": 17,
+                "Width": 14
+              },
+              {
+                "WordText": "t",
+                "Left": 945,
+                "Top": 1120,
+                "Height": 14,
+                "Width": 7
+              },
+              {
+                "WordText": "의",
+                "Left": 954,
+                "Top": 1118,
+                "Height": 18,
+                "Width": 13
+              }
+            ],
+            "MaxHeight": 19,
+            "MinTop": 1118
+          },
+          {
+            "LineText": "값의 합이 음일 때. D+g의 값을 구하시오. (단, D와 g는 서로소인 자연수이다.)",
+            "Words": [
+              {
+                "WordText": "값",
+                "Left": 157,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "의",
+                "Left": 166,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 20
+              },
+              {
+                "WordText": "합",
+                "Left": 196,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 19
+              },
+              {
+                "WordText": "이",
+                "Left": 209,
+                "Top": 1158,
+                "Height": 12,
+                "Width": 12
+              },
+              {
+                "WordText": "음",
+                "Left": 233,
+                "Top": 1152,
+                "Height": 37,
+                "Width": 18
+              },
+              {
+                "WordText": "일",
+                "Left": 253,
+                "Top": 1160,
+                "Height": 16,
+                "Width": 9
+              },
+              {
+                "WordText": "때",
+                "Left": 276,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": ".",
+                "Left": 288,
+                "Top": 1152,
+                "Height": 38,
+                "Width": 0
+              },
+              {
+                "WordText": "D",
+                "Left": 292,
+                "Top": 1161,
+                "Height": 17,
+                "Width": 21
+              },
+              {
+                "WordText": "+",
+                "Left": 315,
+                "Top": 1160,
+                "Height": 14,
+                "Width": 13
+              },
+              {
+                "WordText": "g",
+                "Left": 323,
+                "Top": 1164,
+                "Height": 14,
+                "Width": 18
+              },
+              {
+                "WordText": "의",
+                "Left": 343,
+                "Top": 1160,
+                "Height": 18,
+                "Width": 9
+              },
+              {
+                "WordText": "값",
+                "Left": 365,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": "을",
+                "Left": 375,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 20
+              },
+              {
+                "WordText": "구",
+                "Left": 403,
+                "Top": 1159,
+                "Height": 17,
+                "Width": 16
+              },
+              {
+                "WordText": "하",
+                "Left": 413,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 23
+              },
+              {
+                "WordText": "시",
+                "Left": 438,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 12
+              },
+              {
+                "WordText": "오",
+                "Left": 453,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": ".",
+                "Left": 461,
+                "Top": 1160,
+                "Height": 16,
+                "Width": 7
+              },
+              {
+                "WordText": "(",
+                "Left": 482,
+                "Top": 1159,
+                "Height": 17,
+                "Width": 4
+              },
+              {
+                "WordText": "단",
+                "Left": 490,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 14
+              },
+              {
+                "WordText": ",",
+                "Left": 499,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 7
+              },
+              {
+                "WordText": "D",
+                "Left": 517,
+                "Top": 1161,
+                "Height": 17,
+                "Width": 11
+              },
+              {
+                "WordText": "와",
+                "Left": 529,
+                "Top": 1160,
+                "Height": 14,
+                "Width": 8
+              },
+              {
+                "WordText": "g",
+                "Left": 536,
+                "Top": 1158,
+                "Height": 20,
+                "Width": 24
+              },
+              {
+                "WordText": "는",
+                "Left": 561,
+                "Top": 1159,
+                "Height": 19,
+                "Width": 14
+              },
+              {
+                "WordText": "서",
+                "Left": 585,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 13
+              },
+              {
+                "WordText": "로",
+                "Left": 600,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 16
+              },
+              {
+                "WordText": "소",
+                "Left": 617,
+                "Top": 1160,
+                "Height": 13,
+                "Width": 15
+              },
+              {
+                "WordText": "인",
+                "Left": 627,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 19
+              },
+              {
+                "WordText": "자",
+                "Left": 655,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "연",
+                "Left": 665,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 21
+              },
+              {
+                "WordText": "수",
+                "Left": 688,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 15
+              },
+              {
+                "WordText": "이",
+                "Left": 698,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 20
+              },
+              {
+                "WordText": "다",
+                "Left": 721,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 11
+              },
+              {
+                "WordText": ".)",
+                "Left": 726,
+                "Top": 1158,
+                "Height": 18,
+                "Width": 24
+              }
+            ],
+            "MaxHeight": 38,
+            "MinTop": 1152
+          },
+          {
+            "LineText": "12 BBS 수능특강 수학영역 | 미적분",
+            "Words": [
+              {
+                "WordText": "12",
+                "Left": 94,
+                "Top": 1327,
+                "Height": 18,
+                "Width": 22
+              },
+              {
+                "WordText": "BBS",
+                "Left": 133,
+                "Top": 1331,
+                "Height": 11,
+                "Width": 18
+              },
+              {
+                "WordText": "수",
+                "Left": 157,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 13
+              },
+              {
+                "WordText": "능",
+                "Left": 167,
+                "Top": 1331,
+                "Height": 13,
+                "Width": 14
+              },
+              {
+                "WordText": "특",
+                "Left": 178,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 14
+              },
+              {
+                "WordText": "강",
+                "Left": 189,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 12
+              },
+              {
+                "WordText": "수",
+                "Left": 206,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 11
+              },
+              {
+                "WordText": "학",
+                "Left": 213,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 18
+              },
+              {
+                "WordText": "영",
+                "Left": 227,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 15
+              },
+              {
+                "WordText": "역",
+                "Left": 238,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 9
+              },
+              {
+                "WordText": "|",
+                "Left": 246,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 5
+              },
+              {
+                "WordText": "미",
+                "Left": 261,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 11
+              },
+              {
+                "WordText": "적",
+                "Left": 273,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 10
+              },
+              {
+                "WordText": "분",
+                "Left": 279,
+                "Top": 1331,
+                "Height": 12,
+                "Width": 16
+              }
+            ],
+            "MaxHeight": 18,
+            "MinTop": 1327
+          }
+        ],
+        "HasOverlay": true
+      },
+      "TextOrientation": "0",
+      "FileParseExitCode": 1,
+      "ParsedText": "실력 완성\nO7\n1\n[23011-0014]\n다항함수 f(x)와 최고차항의 계수가 1인 이차함수 g(xc)가\n9(n) ×9 (п\nf(n)\n을 만족시킨다. 상수 D에 대하여\nAn)xP(카)\n-=8\n{g(n)}°\n일 때, D+/(0)×g(0)의 값은? (단, J(0)×g(0)*0)\n• 6\n② 7\n③8\n⑤ 10\n2\n[23011-0015]\n자연수 n에 대하여 그림과 같이 중심이 O이고 반지름의 길이가\n2인 원을 C1, 점 O를 지나고 반지름의 길이가 3n-1인 원을 C3\n라 하고, 두 원 C1, Ca가 만나는 두 점 사이의 거리를 1(7)이라\n하자. 두 상수 a, b에 대하여\n3\n일 때, a+6의 값은?\n1 6\n④9\n@ 7\n6 10\n③8\n[23011-0016]\n2>- 2에서 정의된 함수\n42n-23-\n8(2)= 202+220-143\n에 대하여 직선 y=ta+2t+2가 함수 y=f(2)의 그래프와 오직 한 점에서만 만나도록 하는 모든 양의 실수 t의\n값의 합이 음일 때. D+g의 값을 구하시오. (단, D와 g는 서로소인 자연수이다.)\n12 BBS 수능특강 수학영역 | 미적분",
+      "ErrorMessage": "",
+      "ErrorDetails": ""
+    }
+  ],
+  "OCRExitCode": 1,
+  "IsErroredOnProcessing": false,
+  "ProcessingTimeInMilliseconds": "952",
+  "SearchablePDFURL": "Searchable PDF not generated as it was not requested."
+}
