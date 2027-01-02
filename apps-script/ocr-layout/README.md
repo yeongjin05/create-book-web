@@ -1,68 +1,64 @@
-# Apps Script OCR and layout capture
+# Apps Script book-page classification and OCR
 
-This Apps Script handles the curated OCR sample and the requested OCR-to-classification flow. It uploads each full page image to OCR.space Engine 2, retains the raw response, then sends that OCR JSON (text and boxes, no image) to NVIDIA Nemotron 3.5 Super VL for structural classification. It writes the OCR word boxes, line bounds, numeric text boxes, normalized image coordinates, and NVIDIA classification result to Drive.
+This Apps Script sends the source page image to OCR.space, then passes the complete OCR.space response JSON and page context to NVIDIA for classification. The JSON includes recognized text and source-pixel word boxes; it is passed in full rather than summarized or truncated.
 
-The validation HTML draws the OCR-returned boxes on a blank canvas with the source image's pixel aspect ratio. It prints the OCR text and box coordinates; the CSV contains every box's `x`, `y`, `width`, and `height` in source pixels and normalized 0–1 values. The renderer takes box positions and sizes from `TextOverlay.Lines[].Words[]` without estimating them from the page.
+## Classification standard
 
-OCR.space returns word text and bounding boxes, but it does not return a font family or point size. The JSON keeps the provider's direct per-word and per-line heights and records font family and point size as unavailable.
+Use only these page types:
 
-## Sample scope
+- `제목`
+- `목차`
+- `인트로`
+- `좌측 본문`
+- `우측 본문`
 
-Place only the selected issue #12 pages under this folder structure:
+Do not add `본문`, `일반 본문`, `대화 중심`, `장 시작`, `장 끝`, or `특수 조판` as page types. A page folder's numeric prefix is based on that book's actual composition order. It is not permanently mapped to a page type. If the page type or physical side cannot be established, send it to `_분류 보류/` for review. See [the project classification and OCR workflow](../../docs/photo-classification-and-ocr-workflow.md) for the full rule.
+
+The sample root follows the existing per-book Drive structure:
 
 ```text
-samples/
-  소설/
-    책제목_9780000000000/
-      일반 본문/
-      대화 중심/
-      장 시작/
-      장 끝/
-      특수 조판/
-      목차/
+레이아웃 표본 사진/
+  ISBN_책 제목/
+    00_제목/
+    01_목차/
+    02_인트로/
+    03_좌측 본문/
+    04_우측 본문/
 ```
 
-The issue's initial target is at least three edition-verified books, about 30 pages per book, and at least five odd and five even printed page numbers per book. The initial mix is general body (10), dialogue-heavy (5), chapter opening (3), chapter ending (3), and special layout (3), with table of contents recorded separately. Page types can overlap. Name selected image files with the printed page number first, such as `012_body.jpg`.
+The numeric prefixes above are examples only. The actual prefix and set of folders vary by book. The script reads the suffix after the prefix and stores the original folder name and order. `_분류 대기/` and `_분류 보류/` are review queues, not page-type folders for the OCR batch.
 
-The 6.9 GB ZIP is not an Apps Script input. Extract it outside Apps Script, confirm image rights and edition metadata, then place the selected full-page image files in the sample tree. The single ZIP page used for the API connection check is only a connection/layout-format test; it is not an approved layout sample and is not included in the aggregate sample scope.
+## Configure and run
 
-## Store the API key
-
-In the Apps Script editor, open **Project Settings → Script properties** and add:
+In Apps Script **Project Settings → Script properties**, add:
 
 | Property | Value |
 | --- | --- |
-| `OCR_SPACE_API_KEY` | The OCR.space key |
-| `NVIDIA_API_KEY` | The NVIDIA API key used to classify the OCR JSON |
-| `SAMPLES_ROOT_FOLDER_ID` | The Drive ID of the curated `samples` folder |
-| `OCR_RESULTS_FOLDER_ID` | The Drive ID of a separate results folder |
-| `OCR_TEST_IMAGE_FILE_ID` | Optional: one full-page image ID for `testOcrSpaceApi()` |
+| `OCR_SPACE_API_KEY` | OCR.space API key |
+| `NVIDIA_API_KEY` | NVIDIA API key for OCR JSON classification |
+| `SAMPLES_ROOT_FOLDER_ID` | Drive ID for `레이아웃 표본 사진` |
+| `OCR_RESULTS_FOLDER_ID` | Drive ID for a separate results folder |
+| `OCR_TEST_IMAGE_FILE_ID` | Optional image ID for `testOcrSpaceApi()` |
 | `OCR_BATCH_SIZE` | Optional; defaults to `2`, maximum `5` |
-| `OCR_RETRY_FAILED` | Optional; set to `true` to retry saved failures |
-
-The script reads the key with:
-
-```javascript
-PropertiesService.getScriptProperties().getProperty('OCR_SPACE_API_KEY')
-```
-
-Do not paste the key into `Code.gs`, project manifests, logs, or Git.
-
-## Run
+| `OCR_RETRY_FAILED` | Optional; set to `true` to retry failed results |
 
 1. Create a standalone Apps Script project and add `Code.gs` and `appsscript.json`.
 2. Add the Script Properties above.
-3. Run `testOcrSpaceApi()` on one full-page image. It sends the full image to OCR.space, then sends the returned OCR JSON to NVIDIA as text. It writes the OCR JSON result, NVIDIA classification, layout HTML, and box CSV to the results folder.
-4. Run `installMinuteTrigger()` once to create the recurring queue trigger.
-5. The trigger calls `processOcrBatch()`. A script lock prevents overlapping runs; successful result files act as checkpoints.
+3. Run `testOcrSpaceApi()` on one image, or run `processOcrBatch()` for the curated per-book folders.
+4. Run `installMinuteTrigger()` once to resume the queue every minute.
 
-The HTML canvas uses the source image's pixel dimensions and draws each OCR word box from the values returned by OCR.space. Numeric text boxes are outlined in red as page-number candidates; the script does not decide which candidate is the printed page number. The HTML includes the NVIDIA classification from OCR JSON, a coordinate toggle, a click-to-inspect detail panel, and a full table.
+## Results
 
-The output folder contains `ocr_result_<drive-file-id>.json`, `ocr_layout_<drive-file-id>.html`, and `ocr_boxes_<drive-file-id>.csv` files. The JSON includes the complete OCR.space response and the normalized line and word box data.
+For each page, the JSON keeps the source file and folder metadata, the complete OCR.space response, the JSON-based page classification, normalized line and word boxes, and processing status. A filename sequence number is recorded separately; it is never treated as the printed page number. NVIDIA reasoning is disabled for this fixed-schema classification request so its output-token budget is available for the final JSON result.
 
-## References
+The visual result is `ocr_layout_<drive-file-id>.svg`. It embeds the original page image and draws OCR line and word boxes on top of that image. Numeric OCR boxes are outlined in red as page-number candidates. The exact pixel and normalized coordinates are in `ocr_boxes_<drive-file-id>.csv`. No HTML layout file is generated.
+
+The one-page fixture in `examples/` is an API/layout preflight only. It is not a rights-verified sample and does not count toward any book or page totals.
+
+## API references
 
 - [OCR.space API](https://ocr.space/ocrapi)
+- [NVIDIA Nemotron 3.5 Super VL](https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b?section=deploy)
 - [Apps Script Properties Service](https://developers.google.com/apps-script/guides/properties)
 - [Apps Script UrlFetchApp](https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app)
 - [Apps Script installable triggers](https://developers.google.com/apps-script/guides/triggers/installable)
