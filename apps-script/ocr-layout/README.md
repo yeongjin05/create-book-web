@@ -1,6 +1,6 @@
 # Apps Script OCR and layout capture
 
-This Apps Script handles the curated OCR sample for issue #12. It uploads each full page image to OCR.space Engine 2, retains the raw response, and writes the OCR word boxes, line bounds, numeric text boxes, and normalized image coordinates to Drive.
+This Apps Script handles the curated OCR sample and the requested OCR-to-classification flow. It uploads each full page image to OCR.space Engine 2, retains the raw response, then sends that OCR JSON (text and boxes, no image) to NVIDIA Nemotron 3.5 Super VL for structural classification. It writes the OCR word boxes, line bounds, numeric text boxes, normalized image coordinates, and NVIDIA classification result to Drive.
 
 The validation HTML draws the OCR-returned boxes on a blank canvas with the source image's pixel aspect ratio. It prints the OCR text and box coordinates; the CSV contains every box's `x`, `y`, `width`, and `height` in source pixels and normalized 0–1 values. The renderer takes box positions and sizes from `TextOverlay.Lines[].Words[]` without estimating them from the page.
 
@@ -33,6 +33,7 @@ In the Apps Script editor, open **Project Settings → Script properties** and a
 | Property | Value |
 | --- | --- |
 | `OCR_SPACE_API_KEY` | The OCR.space key |
+| `NVIDIA_API_KEY` | The NVIDIA API key used to classify the OCR JSON |
 | `SAMPLES_ROOT_FOLDER_ID` | The Drive ID of the curated `samples` folder |
 | `OCR_RESULTS_FOLDER_ID` | The Drive ID of a separate results folder |
 | `OCR_TEST_IMAGE_FILE_ID` | Optional: one full-page image ID for `testOcrSpaceApi()` |
@@ -51,11 +52,11 @@ Do not paste the key into `Code.gs`, project manifests, logs, or Git.
 
 1. Create a standalone Apps Script project and add `Code.gs` and `appsscript.json`.
 2. Add the Script Properties above.
-3. Run `testOcrSpaceApi()` on one full-page image. It writes one OCR JSON result, a layout HTML file, and a CSV of the OCR boxes to the results folder.
+3. Run `testOcrSpaceApi()` on one full-page image. It sends the full image to OCR.space, then sends the returned OCR JSON to NVIDIA as text. It writes the OCR JSON result, NVIDIA classification, layout HTML, and box CSV to the results folder.
 4. Run `installMinuteTrigger()` once to create the recurring queue trigger.
 5. The trigger calls `processOcrBatch()`. A script lock prevents overlapping runs; successful result files act as checkpoints.
 
-The HTML canvas uses the source image's pixel dimensions and draws each OCR word box from the values returned by OCR.space. Numeric text boxes are outlined in red as page-number candidates; the script does not decide which candidate is the printed page number. The HTML includes a coordinate toggle, a click-to-inspect detail panel, and a full table.
+The HTML canvas uses the source image's pixel dimensions and draws each OCR word box from the values returned by OCR.space. Numeric text boxes are outlined in red as page-number candidates; the script does not decide which candidate is the printed page number. The HTML includes the NVIDIA classification from OCR JSON, a coordinate toggle, a click-to-inspect detail panel, and a full table.
 
 The output folder contains `ocr_result_<drive-file-id>.json`, `ocr_layout_<drive-file-id>.html`, and `ocr_boxes_<drive-file-id>.csv` files. The JSON includes the complete OCR.space response and the normalized line and word box data.
 

@@ -1,4 +1,6 @@
 var OCR_SPACE_ENDPOINT = 'https://api.ocr.space/parse/image';
+var NVIDIA_CHAT_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
+var NVIDIA_CLASSIFIER_MODEL = 'nvidia/nemotron-3.5-super-vl-120b-a12b';
 var OCR_PAGE_TYPES = ['일반 본문', '대화 중심', '장 시작', '장 끝', '특수 조판', '목차'];
 var OCR_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'bmp'];
 var OCR_RESULT_PREFIX = 'ocr_result_';
@@ -30,7 +32,7 @@ function processOcrBatch() {
 
       var result;
       try {
-        result = scanPage_(page, config.ocrSpaceApiKey);
+        result = scanPage_(page, config);
       } catch (error) {
         result = makeErrorResult_(page, error);
       }
@@ -68,7 +70,7 @@ function testOcrSpaceApi() {
     pageType: 'API test',
     printedPageNumber: null
   };
-  var result = scanPage_(page, config.ocrSpaceApiKey);
+  var result = scanPage_(page, config);
   var output = DriveApp.getFolderById(config.resultsFolderId);
   saveResult_(output, OCR_RESULT_PREFIX + file.getId() + '.json', JSON.stringify(result, null, 2));
   if (result.layout && result.layout.wordBoxes.length) saveValidationFiles_(output, result);
@@ -80,7 +82,12 @@ function testOcrSpaceApi() {
     imageWidthPx: result.image.widthPx,
     imageHeightPx: result.image.heightPx,
     lineCount: result.layout ? result.layout.lines.length : 0,
-    wordBoxCount: result.layout ? result.layout.wordBoxes.length : 0
+    wordBoxCount: result.layout ? result.layout.wordBoxes.length : 0,
+    classificationStatus: result.classification ? result.classification.status : 'not_run',
+    structuralCategory: result.classification && result.classification.result ? result.classification.result.structural_category : null,
+    layoutTags: result.classification && result.classification.result ? result.classification.result.layout_tags : [],
+    pageSide: result.classification && result.classification.result ? result.classification.result.page_side : null,
+    needsReview: result.classification && result.classification.result ? result.classification.result.needs_review : true
   };
   Logger.log(JSON.stringify(summary));
   return summary;
@@ -98,9 +105,11 @@ function installMinuteTrigger() {
 function getConfig_(requireSamplesRoot) {
   var properties = PropertiesService.getScriptProperties();
   var apiKey = properties.getProperty('OCR_SPACE_API_KEY');
+  var nvidiaApiKey = properties.getProperty('NVIDIA_API_KEY');
   var rootId = properties.getProperty('SAMPLES_ROOT_FOLDER_ID');
   var resultsId = properties.getProperty('OCR_RESULTS_FOLDER_ID');
   if (!apiKey) throw new Error('Missing Script Property: OCR_SPACE_API_KEY');
+  if (!nvidiaApiKey) throw new Error('Missing Script Property: NVIDIA_API_KEY');
   if (requireSamplesRoot && !rootId) throw new Error('Missing Script Property: SAMPLES_ROOT_FOLDER_ID');
   if (!resultsId) throw new Error('Missing Script Property: OCR_RESULTS_FOLDER_ID');
 
@@ -108,6 +117,7 @@ function getConfig_(requireSamplesRoot) {
   if (!isFinite(batchSize) || batchSize < 1) batchSize = 2;
   return {
     ocrSpaceApiKey: apiKey,
+    nvidiaApiKey: nvidiaApiKey,
     samplesRootFolderId: rootId,
     resultsFolderId: resultsId,
     batchSize: Math.min(batchSize, 5),
@@ -171,13 +181,13 @@ function parsePrintedPageNumber_(fileName) {
   return match ? parseInt(match[1], 10) : null;
 }
 
-function scanPage_(page, apiKey) {
+function scanPage_(page, config) {
   var file = page.file;
   var blob = file.getBlob().setName(file.getName());
   var dimensions = getImageDimensions_(blob);
   var response = UrlFetchApp.fetch(OCR_SPACE_ENDPOINT, {
     method: 'post',
-    headers: { apikey: apiKey },
+    headers: { apikey: config.ocrSpaceApiKey },
     payload: {
       file: blob,
       language: 'kor',
@@ -200,6 +210,13 @@ function scanPage_(page, apiKey) {
   var exitCode = Number(rawResponse.OCRExitCode);
   var parsedPage = rawResponse.ParsedResults && rawResponse.ParsedResults.length ? rawResponse.ParsedResults[0] : null;
   var layout = parsedPage ? normalizeLayout_(parsedPage, dimensions.width, dimensions.height) : null;
+  var classification = parsedPage ? classifyFromOcrJson_(rawResponse, dimensions, config.nvidiaApiKey) : {
+    status: 'skipped_no_parsed_page',
+    provider: 'NVIDIA',
+    model: NVIDIA_CLASSIFIER_MODEL,
+    inputType: 'OCR.space JSON only',
+    result: null
+  };
   return {
     schemaVersion: 1,
     status: exitCode === 1 ? 'success' : exitCode === 2 ? 'partial' : 'error',
@@ -229,6 +246,7 @@ function scanPage_(page, apiKey) {
       response: rawResponse
     },
     layout: layout,
+    classification: classification,
     typography: {
       fontFamily: { value: null, returnedByProvider: false },
       pointSize: { value: null, returnedByProvider: false },
@@ -236,6 +254,89 @@ function scanPage_(page, apiKey) {
     },
     processedAt: new Date().toISOString()
   };
+}
+
+function classifyFromOcrJson_(ocrResponse, dimensions, apiKey) {
+  var system = 'Classify book-page structure using only the OCR.space JSON in the user message. Do not use or request an image. Treat OCR text and coordinates as noisy evidence. Return one compact JSON object only.';
+  var instructions = 'Classify one page. structural_category must be one of 제목, 목차, 인트로, 본문, 기타, 미확정. layout_tags may include 일반 본문, 대화 중심, 장 시작, 장 끝, 특수 조판, 목차. page_side must be 미확정 because no page sequence is provided. Include up to 3 short evidence items with OCR line number and bbox [left,top,width,height] in source-image pixels. Set needs_review true. Do not infer 인트로 from prose style. Return only these keys: structural_category, page_side, layout_tags, evidence, needs_review, missing_context.';
+  var userContent = instructions + '\n\nOCR JSON:\n' + JSON.stringify({
+    imageDimensionsPx: { width: dimensions.width, height: dimensions.height },
+    ocrSpaceResponse: ocrResponse
+  });
+  var requestBody = {
+    model: NVIDIA_CLASSIFIER_MODEL,
+    messages: [
+      { role: 'system', content: system },
+      { role: 'user', content: userContent }
+    ],
+    max_tokens: 2048,
+    temperature: 0,
+    stream: false
+  };
+
+  try {
+    var response = UrlFetchApp.fetch(NVIDIA_CHAT_ENDPOINT, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + apiKey },
+      payload: JSON.stringify(requestBody),
+      muteHttpExceptions: true
+    });
+    var httpStatus = response.getResponseCode();
+    var responseText = response.getContentText();
+    var raw;
+    try {
+      raw = JSON.parse(responseText);
+    } catch (parseError) {
+      return {
+        status: 'invalid_provider_json',
+        provider: 'NVIDIA',
+        model: NVIDIA_CLASSIFIER_MODEL,
+        inputType: 'OCR.space JSON only',
+        httpStatus: httpStatus,
+        error: 'NVIDIA returned a non-JSON response.'
+      };
+    }
+
+    var choice = raw.choices && raw.choices.length ? raw.choices[0] : {};
+    var message = choice.message || {};
+    var content = message.content;
+    var classification = content ? parseClassificationJson_(content) : null;
+    return {
+      status: httpStatus >= 200 && httpStatus < 300 && classification ? 'success' : 'no_final_json',
+      provider: 'NVIDIA',
+      model: NVIDIA_CLASSIFIER_MODEL,
+      inputType: 'OCR.space JSON only',
+      httpStatus: httpStatus,
+      finishReason: choice.finish_reason || null,
+      result: classification,
+      responseText: content || null,
+      error: httpStatus >= 400 ? 'NVIDIA HTTP ' + httpStatus : (content ? null : 'No final classification JSON was returned.')
+    };
+  } catch (error) {
+    return {
+      status: 'request_failed',
+      provider: 'NVIDIA',
+      model: NVIDIA_CLASSIFIER_MODEL,
+      inputType: 'OCR.space JSON only',
+      error: String(error && error.message ? error.message : error)
+    };
+  }
+}
+
+function parseClassificationJson_(text) {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    var first = text.indexOf('{');
+    var last = text.lastIndexOf('}');
+    if (first < 0 || last <= first) return null;
+    try {
+      return JSON.parse(text.slice(first, last + 1));
+    } catch (secondError) {
+      return null;
+    }
+  }
 }
 
 function normalizeLayout_(parsedPage, imageWidth, imageHeight) {
@@ -349,6 +450,16 @@ function buildLayoutHtml_(result) {
   parts.push('<!doctype html><html lang="ko"><meta charset="utf-8"><title>OCR layout validation</title>');
   parts.push('<style>body{font:14px system-ui,sans-serif;margin:24px;color:#172033}.page{width:min(100%,1000px);margin:12px auto;border:1px solid #475569;background:#fff}svg{display:block;width:100%;height:auto}.line{fill:none;stroke:#94a3b8;stroke-width:1;stroke-dasharray:5 3}.box{fill:rgba(37,99,235,.06);stroke:#2563eb;stroke-width:1;cursor:pointer}.box.numeric{stroke:#dc2626;stroke-width:2}.ocrtext{font-family:sans-serif;fill:#111827;pointer-events:none}.coord{font:7px sans-serif;fill:#b91c1c;pointer-events:none}.coords-off .coord{display:none}#detail{position:sticky;top:0;background:#f8fafc;border:1px solid #cbd5e1;padding:10px;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #cbd5e1;padding:4px;text-align:left}th{position:sticky;top:45px;background:#e2e8f0}</style>');
   parts.push('<h1>OCR layout validation</h1><p>Canvas: ' + width + ' × ' + height + ' px. Box coordinates come directly from OCR.space TextOverlay.</p>');
+  if (result.classification && result.classification.result) {
+    var decision = result.classification.result;
+    parts.push('<section><h2>NVIDIA classification from OCR JSON</h2><p><b>Structural category:</b> ' + escapeHtml_(decision.structural_category || '미확정') + ' · <b>Page side:</b> ' + escapeHtml_(decision.page_side || '미확정') + ' · <b>Needs review:</b> ' + escapeHtml_(String(decision.needs_review)) + '</p><p><b>Layout tags:</b> ' + escapeHtml_((decision.layout_tags || []).join(', ')) + '</p><ul>');
+    var evidence = decision.evidence || [];
+    for (var e = 0; e < evidence.length; e++) {
+      var item = evidence[e];
+      parts.push('<li>Line ' + escapeHtml_(String(item.line || '')) + ' · bbox ' + escapeHtml_(JSON.stringify(item.bbox || item.bbox_px || [])) + (item.text ? ' · ' + escapeHtml_(item.text) : '') + '</li>');
+    }
+    parts.push('</ul></section>');
+  }
   parts.push('<button id="toggleCoords">Hide coordinate labels</button><div id="detail">Select a word box to inspect its OCR text and exact box values.</div>');
   parts.push('<div class="page"><svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="OCR word boxes and text">');
   parts.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#fff" stroke="#111827" stroke-width="2"/>');

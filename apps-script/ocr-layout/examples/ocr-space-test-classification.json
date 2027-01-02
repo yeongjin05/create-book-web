@@ -1,0 +1,44 @@
+{
+  "provider": "NVIDIA",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "inputType": "OCR.space JSON only; source image not sent",
+  "httpStatus": 200,
+  "finishReason": "stop",
+  "result": {
+    "structural_category": "본문",
+    "layout_tags": [
+      "일반 본문"
+    ],
+    "page_side": "미확정",
+    "evidence": [
+      {
+        "line": 3,
+        "bbox": [
+          158,
+          173,
+          79,
+          14
+        ]
+      },
+      {
+        "line": 12,
+        "bbox": [
+          157,
+          467,
+          15,
+          17
+        ]
+      },
+      {
+        "line": 35,
+        "bbox": [
+          94,
+          1327,
+          22,
+          18
+        ]
+      }
+    ],
+    "needs_review": true
+  }
+}
