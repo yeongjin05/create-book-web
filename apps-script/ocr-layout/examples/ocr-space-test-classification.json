@@ -1,0 +1,27 @@
+{
+  "provider": "NVIDIA",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "inputType": "Full OCR.space response JSON and page context",
+  "httpStatus": 200,
+  "finishReason": "stop",
+  "maxOutputTokens": 2048,
+  "reasoningEffort": "none",
+  "usage": {
+    "promptTokens": 11458,
+    "completionTokens": 121,
+    "totalTokens": 11579,
+    "reasoningTokens": 0
+  },
+  "result": {
+    "page_type": "좌측 본문",
+    "printed_page_number": 12,
+    "evidence": [
+      "실력 완성",
+      "12 BBS 수능특강 수학영역 | 미적분",
+      "[23011-0014] [23011-0015] [23011-0016]"
+    ],
+    "sequence_evidence": "fileSequenceNumber 8 corresponds to printed page 12 shown in footer",
+    "needs_review": false,
+    "missing_context": []
+  }
+}
